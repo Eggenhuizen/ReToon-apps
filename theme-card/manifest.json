@@ -1,0 +1,112 @@
+{
+  "id": "theme-card",
+  "name": "Themakaart",
+  "version": "1.0.0",
+  "api": 10,
+  "main": "main.js",
+  "description": "Lampbediening en entiteitsstatus met instelbare dag- en nachtkleuren.",
+  "author": "Eggenhuizen",
+  "tile": {
+    "height": 160
+  },
+  "services": [
+    "light.toggle",
+    "light.turn_on"
+  ],
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Thema",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatisch"
+        },
+        {
+          "value": "day",
+          "label": "Dag"
+        },
+        {
+          "value": "night",
+          "label": "Nacht"
+        }
+      ]
+    },
+    {
+      "key": "sun_entity",
+      "label": "Zonentiteit uit Home Assistant (optioneel)",
+      "type": "entity",
+      "default": ""
+    },
+    {
+      "key": "day_hour",
+      "label": "Dag vanaf (uur, 0–23)",
+      "type": "number",
+      "default": 7
+    },
+    {
+      "key": "night_hour",
+      "label": "Nacht vanaf (uur, 0–23)",
+      "type": "number",
+      "default": 20
+    }
+  ],
+  "cardSettings": [
+    {
+      "key": "entity",
+      "label": "Entiteit",
+      "type": "entity",
+      "default": ""
+    },
+    {
+      "key": "title",
+      "label": "Titel (optioneel)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "icon",
+      "label": "MDI-icoon (optioneel)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "day_bg",
+      "label": "Dag · achtergrond",
+      "type": "color",
+      "default": "#e9edf2"
+    },
+    {
+      "key": "day_text",
+      "label": "Dag · tekst",
+      "type": "color",
+      "default": "#17212d"
+    },
+    {
+      "key": "day_accent",
+      "label": "Dag · actief",
+      "type": "color",
+      "default": "#805000"
+    },
+    {
+      "key": "night_bg",
+      "label": "Nacht · achtergrond",
+      "type": "color",
+      "default": "#11151b"
+    },
+    {
+      "key": "night_text",
+      "label": "Nacht · tekst",
+      "type": "color",
+      "default": "#eef3f8"
+    },
+    {
+      "key": "night_accent",
+      "label": "Nacht · actief",
+      "type": "color",
+      "default": "#ffc465"
+    }
+  ]
+}
