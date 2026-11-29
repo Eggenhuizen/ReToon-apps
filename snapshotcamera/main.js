@@ -176,7 +176,9 @@ function draw(el, full, settings) {
         const picture = el.box({ x: 0, y: 0, w: el.width, h: el.height, bg: "background", border: 0, radius: 0 });
         if (validCamera(id) && (!state || state.state !== "unavailable")) {
             const timing = detailVideo(settings) ? { stream: true, fps: frameRate(settings) } : { every: interval(settings) };
-            picture.image({ camera: id, w: el.width, h: el.height, align: "center", radius: 0, cover: immersive, ...timing });
+            const legacyCrop = !immersive && cameraList(settings)[focus].mosaicCrop;
+            const height = legacyCrop ? Math.max(el.height, Math.ceil(el.width * 3 / 4)) : el.height;
+            picture.image({ camera: id, w: el.width, h: height, align: "center", radius: 0, cover: immersive, ...timing });
         } else {
             picture.text(cameraName(settings, id, focus, state) + " · niet beschikbaar", {
                 w: el.width, align: "center", textAlign: "center", color: "muted" });
