@@ -8,7 +8,7 @@ Since 1.2.3, the overview uses the dashboard's card colour and the detail view u
 
 Kies onder **Apps → SnapshotCamera** de standaardcamera's en namen, één/twee beelden, het snapshotinterval en de standaard voor detailvideo. Het interval (2–300 seconden, standaard 5) en de maximale MJPEG-snelheid (1–10 fps, standaard 5) zijn gedeeld voor alle kaarten.
 
-Voeg op een pagina een **App**-kaart toe en kies SnapshotCamera. De kaarteditor heeft slechts twee instellingen:
+Choose **SnapshotCamera Mosaic** in the card type picker on supported ReToon versions. It opens the camera settings directly. On earlier versions, add an **App** card and select **SnapshotCamera**.
 
 | Instelling | Gedrag |
 | --- | --- |
