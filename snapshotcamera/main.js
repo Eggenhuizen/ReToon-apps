@@ -1,6 +1,5 @@
 // API 8 resolves cameras through the system Home Assistant connection.
 // This app never reads picture URLs, HA addresses or camera access tokens.
-const immersive = typeof retoon.immersiveScreen === "function";
 let selected = null;
 const contexts = new Map();
 let watchTimer = null;
@@ -170,20 +169,20 @@ function draw(el, full, settings) {
         return;
     }
     const focus = current !== null && current < ids.length ? current : 0;
-    if (full && (hasMosaic || immersive)) {
+    if (full && hasMosaic) {
         const id = ids[focus];
         const state = validCamera(id) ? retoon.state(id) : null;
         const picture = el.box({ x: 0, y: 0, w: el.width, h: el.height, bg: "background", border: 0, radius: 0 });
         if (validCamera(id) && (!state || state.state !== "unavailable")) {
             const timing = detailVideo(settings) ? { stream: true, fps: frameRate(settings) } : { every: interval(settings) };
-            const legacyCrop = !immersive && cameraList(settings)[focus].mosaicCrop;
+            const legacyCrop = cameraList(settings)[focus].mosaicCrop;
             const height = legacyCrop ? Math.max(el.height, Math.ceil(el.width * 3 / 4)) : el.height;
-            picture.image({ camera: id, w: el.width, h: height, align: "center", radius: 0, cover: immersive, ...timing });
+            picture.image({ camera: id, w: el.width, h: height, align: "center", radius: 0, ...timing });
         } else {
             picture.text(cameraName(settings, id, focus, state) + " · niet beschikbaar", {
                 w: el.width, align: "center", textAlign: "center", color: "muted" });
         }
-        if (!immersive) picture.onClick(() => {
+        picture.onClick(() => {
             selected = { key: settingsKey(settings), index: null };
             retoon.update();
         });
@@ -207,7 +206,6 @@ function follow() {
 }
 retoon.tile((el, card) => draw(el, false, card.settings));
 const drawDetail = (el, card) => draw(el, true, card.settings);
-if (immersive) retoon.immersiveScreen(drawDetail);
-else retoon.screen(drawDetail);
+retoon.screen(drawDetail);
 retoon.onSettings(follow);
 follow();

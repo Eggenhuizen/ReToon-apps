@@ -1,7 +1,7 @@
 {
   "id": "snapshotcamera",
   "name": "SnapshotCamera",
-  "version": "1.2.10",
+  "version": "1.2.11",
   "api": 10,
   "main": "main.js",
   "description": "Show up to four Home Assistant cameras in one SnapshotCamera mosaic card. Tap a camera for a larger snapshot or MJPEG feed. Requires ReToon 1.50 or newer.",
@@ -105,5 +105,6 @@
       "default": ""
     }
   ],
-  "cardTypeName": "SnapshotCamera Mosaic"
+  "cardTypeName": "SnapshotCamera Mosaic",
+  "screenPresentation": "immersive-cover"
 }
