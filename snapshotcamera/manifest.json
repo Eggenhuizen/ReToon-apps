@@ -1,10 +1,10 @@
 {
   "id": "snapshotcamera",
   "name": "SnapshotCamera",
-  "version": "1.2.6",
+  "version": "1.2.10",
   "api": 10,
   "main": "main.js",
-  "description": "Een tot vier camera’s via de Home Assistant-systeemkoppeling. De kaart toont snapshots. Drie of vier camera’s staan in een mozaïek. Detailvideo is per kaart instelbaar. Vereist ReToon 1.50 of hoger.",
+  "description": "Show up to four Home Assistant cameras in one SnapshotCamera mosaic card. Tap a camera for a larger snapshot or MJPEG feed. Requires ReToon 1.50 or newer.",
   "author": "dEADkIRK",
   "cameras": [
     "camera.*"
@@ -65,7 +65,7 @@
   "cardSettings": [
     {
       "key": "cardCameras",
-      "label": "Camera's van deze kaart (leeg = camera's onder Apps)",
+      "label": "Mosaic cameras (up to four; empty uses app defaults)",
       "type": "entities",
       "max": 4,
       "addLabel": "Camera toevoegen",

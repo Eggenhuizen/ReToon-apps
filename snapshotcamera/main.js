@@ -1,5 +1,6 @@
 // API 8 resolves cameras through the system Home Assistant connection.
 // This app never reads picture URLs, HA addresses or camera access tokens.
+const immersive = typeof retoon.immersiveScreen === "function";
 let selected = null;
 const contexts = new Map();
 let watchTimer = null;
@@ -127,7 +128,7 @@ function panel(el, settings, id, index, x, width, height, large) {
     });
 }
 
-function mosaic(el, settings, ids) {
+function mosaic(el, settings, ids, full) {
     const halfWidth = Math.floor(el.width / 2);
     const halfHeight = Math.floor(el.height / 2);
     const rows = cameraList(settings);
@@ -150,7 +151,10 @@ function mosaic(el, settings, ids) {
             tile.text(cameraName(settings, id, index, state) + " · niet beschikbaar", {
                 w, align: "center", textAlign: "center", color: "muted" });
         }
-        tile.onClick(() => { selected = { key, index }; });
+        tile.onClick(() => {
+            selected = { key, index };
+            if (full) retoon.update();
+        });
     });
 }
 
@@ -159,12 +163,32 @@ function draw(el, full, settings) {
     el.set({ bg: full ? "background" : "card", border: 0, radius: 0 });
     remember(settings);
     const ids = cameras(settings);
-    if (!full && ids.length > 2) {
-        mosaic(el, settings, ids);
+    const hasMosaic = ids.length > 2;
+    const current = selected && selected.key === settingsKey(settings) ? selected.index : 0;
+    if (hasMosaic && (!full || current === null)) {
+        mosaic(el, settings, ids, full);
         return;
     }
-    const focus = selected && selected.key === settingsKey(settings) && selected.index < ids.length
-        ? selected.index : 0;
+    const focus = current !== null && current < ids.length ? current : 0;
+    if (full && (hasMosaic || immersive)) {
+        const id = ids[focus];
+        const state = validCamera(id) ? retoon.state(id) : null;
+        const picture = el.box({ x: 0, y: 0, w: el.width, h: el.height, bg: "background", border: 0, radius: 0 });
+        if (validCamera(id) && (!state || state.state !== "unavailable")) {
+            const timing = detailVideo(settings) ? { stream: true, fps: frameRate(settings) } : { every: interval(settings) };
+            const legacyCrop = !immersive && cameraList(settings)[focus].mosaicCrop;
+            const height = legacyCrop ? Math.max(el.height, Math.ceil(el.width * 3 / 4)) : el.height;
+            picture.image({ camera: id, w: el.width, h: height, align: "center", radius: 0, cover: immersive, ...timing });
+        } else {
+            picture.text(cameraName(settings, id, focus, state) + " · niet beschikbaar", {
+                w: el.width, align: "center", textAlign: "center", color: "muted" });
+        }
+        if (!immersive) picture.onClick(() => {
+            selected = { key: settingsKey(settings), index: null };
+            retoon.update();
+        });
+        return;
+    }
     const shown = full ? [focus] : ids.map((_, index) => index);
     const gap = 12;
     const width = (el.width - gap * (shown.length - 1)) / shown.length;
@@ -182,6 +206,8 @@ function follow() {
     retoon.update();
 }
 retoon.tile((el, card) => draw(el, false, card.settings));
-retoon.screen((el, card) => draw(el, true, card.settings));
+const drawDetail = (el, card) => draw(el, true, card.settings);
+if (immersive) retoon.immersiveScreen(drawDetail);
+else retoon.screen(drawDetail);
 retoon.onSettings(follow);
 follow();
