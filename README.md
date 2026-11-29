@@ -43,7 +43,10 @@ it.
 - Raise `version` with every change; the Toons offer an update when the
   version here is higher than the installed one.
 - Set `api` to the lowest level your app needs.
-- Try it on a Toon first ([docs/trying-an-app.md](docs/trying-an-app.md)).
+- Try it on a Toon first ([docs/trying-an-app.md](docs/trying-an-app.md)),
+  on a Toon 2 and a Toon 1 if you can, and say in the PR what you checked.
+- Make it useful for other users too: settings instead of your own
+  entities, names or addresses.
 
 Every pull request is read before it is merged. An app can read your Home
 Assistant states and send data to the internet, so every change is checked.

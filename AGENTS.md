@@ -12,6 +12,19 @@ A complete working app to start from is [docs/example-app](docs/example-app).
 Two real apps: [spotenergy](spotenergy) (fetches prices, draws a bar graph)
 and [powerflow](powerflow) (Home Assistant entities, moving dots).
 
+## Before opening a pull request
+
+- **The app must have run on a real Toon** (see
+  [docs/trying-an-app.md](docs/trying-an-app.md)); on a Toon 2 and a Toon 1
+  when possible. `node --check` is not a test of what it shows. If it has
+  not run on a Toon, help the person try it first instead of opening the PR.
+- **It should be useful for other ReToon users too**, not only for one
+  person's own setup: give it settings instead of fixed entities, names or
+  addresses.
+- **One app or one change per PR.** A change that needs something new in
+  ReToon itself (a new `retoon.*` function, a manifest field) is an issue in
+  ToonSoftwareCollective/ReToon first, not a PR here.
+
 ## Hard rules
 
 1. An app is one folder, `<id>/`, with `manifest.json` and one JavaScript
