@@ -8,7 +8,7 @@ let watchKey = "[]";
 function cameraList(settings) {
     const own = Array.isArray(settings.cardCameras) ? settings.cardCameras
         .filter(row => row && typeof row.entity === "string" && row.entity.trim()).slice(0, 4) : [];
-    if (own.length) return own.map(row => ({ entity: row.entity.trim(), name: row.name || "" }));
+    if (own.length) return own.map(row => ({ entity: row.entity.trim(), name: row.name || "", mosaicCrop: row.mosaicCrop === true }));
     const shared = [{ entity: settings.camera1 || "", name: settings.name1 || "" }];
     if (settings.twoCameras) shared.push({ entity: settings.camera2 || "", name: settings.name2 || "" });
     return shared;
@@ -130,6 +130,7 @@ function panel(el, settings, id, index, x, width, height, large) {
 function mosaic(el, settings, ids) {
     const halfWidth = Math.floor(el.width / 2);
     const halfHeight = Math.floor(el.height / 2);
+    const rows = cameraList(settings);
     const key = settingsKey(settings);
     ids.forEach((id, index) => {
         const x = index % 2 * halfWidth;
@@ -139,7 +140,12 @@ function mosaic(el, settings, ids) {
         const tile = el.box({ x, y, w, h, bg: "card", border: 0, radius: 0 });
         const state = validCamera(id) ? retoon.state(id) : null;
         if (validCamera(id) && (!state || state.state !== "unavailable")) {
-            tile.image({ camera: id, w, h, align: "center", radius: 0, every: interval(settings) });
+            // Enlarge inside the clipped tile, keeping the camera image centred.
+            const zoom = rows[index].mosaicCrop ? 1.35 : 1;
+            const imageWidth = Math.round(w * zoom);
+            const imageHeight = Math.round(h * zoom);
+            tile.image({ camera: id, w: imageWidth, h: imageHeight, align: "center",
+                radius: 0, every: interval(settings) });
         } else {
             tile.text(cameraName(settings, id, index, state) + " · niet beschikbaar", {
                 w, align: "center", textAlign: "center", color: "muted" });

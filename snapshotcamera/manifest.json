@@ -1,7 +1,7 @@
 {
   "id": "snapshotcamera",
   "name": "SnapshotCamera",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "api": 10,
   "main": "main.js",
   "description": "Een tot vier camera’s via de Home Assistant-systeemkoppeling. De kaart toont snapshots. Drie of vier camera’s staan in een mozaïek. Detailvideo is per kaart instelbaar. Vereist ReToon 1.50 of hoger.",
@@ -74,6 +74,12 @@
           "key": "name",
           "label": "Naam (leeg = naam in Home Assistant)",
           "type": "text"
+        },
+        {
+          "key": "mosaicCrop",
+          "label": "Crop to fill the mosaic tile",
+          "type": "bool",
+          "default": false
         }
       ],
       "default": []
