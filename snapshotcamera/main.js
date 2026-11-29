@@ -1,5 +1,6 @@
 // API 8 resolves cameras through the system Home Assistant connection.
 // This app never reads picture URLs, HA addresses or camera access tokens.
+const immersive = typeof retoon.immersiveScreen === "function";
 let selected = null;
 const contexts = new Map();
 let watchTimer = null;
@@ -169,18 +170,18 @@ function draw(el, full, settings) {
         return;
     }
     const focus = current !== null && current < ids.length ? current : 0;
-    if (full && hasMosaic) {
+    if (full && (hasMosaic || immersive)) {
         const id = ids[focus];
         const state = validCamera(id) ? retoon.state(id) : null;
         const picture = el.box({ x: 0, y: 0, w: el.width, h: el.height, bg: "background", border: 0, radius: 0 });
         if (validCamera(id) && (!state || state.state !== "unavailable")) {
             const timing = detailVideo(settings) ? { stream: true, fps: frameRate(settings) } : { every: interval(settings) };
-            picture.image({ camera: id, w: el.width, h: el.height, align: "center", radius: 0, ...timing });
+            picture.image({ camera: id, w: el.width, h: el.height, align: "center", radius: 0, cover: immersive, ...timing });
         } else {
             picture.text(cameraName(settings, id, focus, state) + " · niet beschikbaar", {
                 w: el.width, align: "center", textAlign: "center", color: "muted" });
         }
-        picture.onClick(() => {
+        if (!immersive) picture.onClick(() => {
             selected = { key: settingsKey(settings), index: null };
             retoon.update();
         });
@@ -203,6 +204,8 @@ function follow() {
     retoon.update();
 }
 retoon.tile((el, card) => draw(el, false, card.settings));
-retoon.screen((el, card) => draw(el, true, card.settings));
+const drawDetail = (el, card) => draw(el, true, card.settings);
+if (immersive) retoon.immersiveScreen(drawDetail);
+else retoon.screen(drawDetail);
 retoon.onSettings(follow);
 follow();
