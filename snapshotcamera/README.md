@@ -1,6 +1,6 @@
 # SnapshotCamera
 
-Een of twee camera's via de Home Assistant-systeemkoppeling. De kaart haalt snapshots op; tik op een camera voor alleen dat beeld in details, met optioneel MJPEG. Een geanimeerde GIF kan ook op de overzichtskaart bewegen, zie Beeldformaten en problemen. Vereist ReToon 1.50 of hoger / app-API 10. Toon 1 is niet getest.
+Camera's via de Home Assistant-systeemkoppeling. De kaart haalt snapshots op; tik op een camera voor alleen dat beeld in details, met optioneel MJPEG. Een geanimeerde GIF kan ook op de overzichtskaart bewegen, zie Beeldformaten en problemen. Vereist ReToon 1.50 of hoger / app-API 10. Toon 1 is niet getest.
 
 Since 1.2.3, the overview uses the dashboard's card colour and the detail view uses the screen background colour. Camera names and status text remain readable in both Day and Night. Existing card and app settings carry over.
 
@@ -12,10 +12,10 @@ Voeg op een pagina een **App**-kaart toe en kies SnapshotCamera. De kaarteditor 
 
 | Instelling | Gedrag |
 | --- | --- |
-| Camera's van deze kaart | Lege lijst gebruikt de standaardcamera's en namen onder Apps. Voeg één of twee camera's toe voor een onafhankelijke kaart. Elke rij heeft een optionele naam; leeg gebruikt de vriendelijke HA-naam van die eigen camera. |
+| Camera's van deze kaart | Lege lijst gebruikt de standaardcamera's en namen onder Apps. Voeg maximaal vier camera's toe voor een onafhankelijke kaart. Elke rij heeft een optionele naam; leeg gebruikt de vriendelijke HA-naam van die eigen camera. |
 | Beeld in detailscherm | Kies **Instelling onder Apps volgen**, **Snapshots** of **Bewegend beeld (MJPEG)**. Zo kan één kaart video expliciet uitschakelen terwijl de gedeelde instelling aan staat, of andersom. |
 
-Het aantal eigen rijen bepaalt het aantal beelden: één rij geeft één camera, twee rijen geven twee camera's. Er is geen aparte hoofdschakelaar voor kaartinstellingen. Bij een lege lijst erft de kaart de volledige standaardselectie inclusief de bestaande namen. Snapshots op de overzichtskaart blijven actief ongeacht de detailmodus. Sluit details met de standaardknop van ReToon.
+The card shows a 2×2 snapshot mosaic when three or four cameras are configured. Use a full-width card to maximize the image area. Tap a quadrant to open that camera. Er is geen aparte hoofdschakelaar voor kaartinstellingen. Bij een lege lijst erft de kaart de volledige standaardselectie inclusief de bestaande namen. Snapshots op de overzichtskaart blijven actief ongeacht de detailmodus. Sluit details met de standaardknop van ReToon.
 
 Geen apart HA-adres of token nodig: ReToon regelt de serververbinding en authenticatie. Alle persoonlijke publieke defaults zijn leeg. Kaartconfiguraties staan in dashboarddata; zet er geen geheimen in.
 

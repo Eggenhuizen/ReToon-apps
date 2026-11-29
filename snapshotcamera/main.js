@@ -7,7 +7,7 @@ let watchKey = "[]";
 
 function cameraList(settings) {
     const own = Array.isArray(settings.cardCameras) ? settings.cardCameras
-        .filter(row => row && typeof row.entity === "string" && row.entity.trim()).slice(0, 2) : [];
+        .filter(row => row && typeof row.entity === "string" && row.entity.trim()).slice(0, 4) : [];
     if (own.length) return own.map(row => ({ entity: row.entity.trim(), name: row.name || "" }));
     const shared = [{ entity: settings.camera1 || "", name: settings.name1 || "" }];
     if (settings.twoCameras) shared.push({ entity: settings.camera2 || "", name: settings.name2 || "" });
@@ -127,11 +127,36 @@ function panel(el, settings, id, index, x, width, height, large) {
     });
 }
 
+function mosaic(el, settings, ids) {
+    const halfWidth = Math.floor(el.width / 2);
+    const halfHeight = Math.floor(el.height / 2);
+    const key = settingsKey(settings);
+    ids.forEach((id, index) => {
+        const x = index % 2 * halfWidth;
+        const y = Math.floor(index / 2) * halfHeight;
+        const w = x ? el.width - halfWidth : halfWidth;
+        const h = y ? el.height - halfHeight : halfHeight;
+        const tile = el.box({ x, y, w, h, bg: "card", border: 0, radius: 0 });
+        const state = validCamera(id) ? retoon.state(id) : null;
+        if (validCamera(id) && (!state || state.state !== "unavailable")) {
+            tile.image({ camera: id, w, h, align: "center", radius: 0, every: interval(settings) });
+        } else {
+            tile.text(cameraName(settings, id, index, state) + " · niet beschikbaar", {
+                w, align: "center", textAlign: "center", color: "muted" });
+        }
+        tile.onClick(() => { selected = { key, index }; });
+    });
+}
+
 function draw(el, full, settings) {
     // Include the card's own background/padding and the gap between panels.
     el.set({ bg: full ? "background" : "card", border: 0, radius: 0 });
     remember(settings);
     const ids = cameras(settings);
+    if (!full && ids.length > 2) {
+        mosaic(el, settings, ids);
+        return;
+    }
     const focus = selected && selected.key === settingsKey(settings) && selected.index < ids.length
         ? selected.index : 0;
     const shown = full ? [focus] : ids.map((_, index) => index);
