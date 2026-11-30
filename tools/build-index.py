@@ -69,6 +69,13 @@ def check(folder, m, base=ROOT):
 		if isinstance(s, dict) and s.get("type") == "secret":
 			fail(folder, f"card setting {s.get('key')!r}: a secret cannot be per card (the page shows it)")
 	for s in m.get("settings", []) + card_settings:
+		if isinstance(s, dict) and (s.get("type") == "section" or "showIf" in s):
+			if m["api"] < 14:
+				fail(folder, f"setting {s.get('key') or s.get('label')!r}: sections and \"showIf\" need \"api\" 14 or higher")
+			if "showIf" in s and not (isinstance(s["showIf"], dict) and s["showIf"]):
+				fail(folder, f"setting {s.get('key') or s.get('label')!r}: \"showIf\" must be an object like {{\"kind\": \"camera\"}}")
+			if s.get("type") == "section":
+				continue
 		if "key" not in s or s.get("type") not in SETTING_TYPES:
 			fail(folder, f"setting {s.get('key')!r}: needs a key and a type "
 			     f"({', '.join(sorted(SETTING_TYPES))})")
