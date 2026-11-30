@@ -1,6 +1,6 @@
 # SnapshotCamera
 
-Een of twee camera's via de Home Assistant-systeemkoppeling. De kaart haalt snapshots op; tik op een camera voor alleen dat beeld in details, met optioneel MJPEG. Een geanimeerde GIF kan ook op de overzichtskaart bewegen, zie Beeldformaten en problemen. Vereist ReToon 1.50 of hoger / app-API 10. Toon 1 is niet getest.
+Een tot vier camera's via de Home Assistant-systeemkoppeling. De kaart haalt snapshots op; tik op een camera voor alleen dat beeld in details, met optioneel MJPEG. Een geanimeerde GIF kan ook op de overzichtskaart bewegen, zie Beeldformaten en problemen. Vereist ReToon 1.85 of hoger / app-API 13. Toon 1 is niet getest.
 
 Sinds 1.2.3 gebruikt het overzicht de kaartkleur van het dashboard en de detailweergave de achtergrondkleur van het scherm. Zo blijven cameranamen en statustekst leesbaar in Dag en Nacht. Bestaande kaart- en appinstellingen blijven behouden.
 
@@ -12,10 +12,10 @@ Voeg op een pagina een **App**-kaart toe en kies SnapshotCamera. De kaarteditor 
 
 | Instelling | Gedrag |
 | --- | --- |
-| Camera's van deze kaart | Lege lijst gebruikt de standaardcamera's en namen onder Apps. Voeg één of twee camera's toe voor een onafhankelijke kaart. Elke rij heeft een optionele naam; leeg gebruikt de vriendelijke HA-naam van die eigen camera. |
+| Camera's van deze kaart | Lege lijst gebruikt de standaardcamera's en namen onder Apps. Voeg maximaal vier camera's toe voor een onafhankelijke kaart. Elke rij heeft een optionele naam; leeg gebruikt de vriendelijke HA-naam van die eigen camera. |
 | Beeld in detailscherm | Kies **Instelling onder Apps volgen**, **Snapshots** of **Bewegend beeld (MJPEG)**. Zo kan één kaart video expliciet uitschakelen terwijl de gedeelde instelling aan staat, of andersom. |
 
-Het aantal eigen rijen bepaalt het aantal beelden: één rij geeft één camera, twee rijen geven twee camera's. Er is geen aparte hoofdschakelaar voor kaartinstellingen. Bij een lege lijst erft de kaart de volledige standaardselectie inclusief de bestaande namen. Snapshots op de overzichtskaart blijven actief ongeacht de detailmodus. Sluit details met de standaardknop van ReToon.
+Bij drie of vier gekozen camera’s toont de kaart een 2×2-mozaïek. Kies per camera of het beeld het vak mag vullen en daarbij aan de randen mag worden bijgesneden. Tik op een beeld voor de bestaande detailweergave. Er is geen aparte hoofdschakelaar voor kaartinstellingen. Bij een lege lijst erft de kaart de volledige standaardselectie inclusief de bestaande namen. Snapshots op de overzichtskaart blijven actief ongeacht de detailmodus. Sluit details met de standaardknop van ReToon.
 
 Geen apart HA-adres of token nodig: ReToon regelt de serververbinding en authenticatie. Alle persoonlijke publieke defaults zijn leeg. Kaartconfiguraties staan in dashboarddata; zet er geen geheimen in.
 
@@ -50,7 +50,7 @@ Watch-registratie wordt na tekenen samengevoegd; één kaart schrijft de andere 
 
 ReToon ondersteunt baseline/progressive JPEG en PNG, en MJPEG voor bewegend beeld. Vanaf **ReToon 1.59 / app-API 11** worden ook GIF-afbeeldingen ondersteund, inclusief animatie. Dit is een uitbreiding van ReToons decoder: SnapshotCamera gebruikt dezelfde native `el.image({ camera: ... })`-functie en heeft geen eigen GIF-decoder, URL of extra token nodig.
 
-De algemene minimumversie van de app blijft ReToon 1.50 / API 10 voor de kaartinstellingen. Alleen voor GIF-bronnen is ReToon 1.59 of hoger nodig. Op eerdere versies kan zo'n camera leeg blijven; daar blijft vooraf omzetten naar JPEG/PNG een mogelijkheid. Alleen een extensie of Content-Type aanpassen converteert geen beeld.
+Vanaf SnapshotCamera 1.2.4 is ReToon 1.85 / API 13 nodig voor de uitsnede in het mozaïek. Alleen voor GIF-bronnen is ReToon 1.59 of hoger nodig. Op eerdere versies kan zo'n camera leeg blijven; daar blijft vooraf omzetten naar JPEG/PNG een mogelijkheid. Alleen een extensie of Content-Type aanpassen converteert geen beeld.
 
 **Buienradar:** de Home Assistant-integratie levert een geanimeerde GIF, soms met de misleidende HTTP-header `image/jpeg`. Met ReToon 1.59 of hoger hoeft die niet meer vooraf te worden geconverteerd. Selecteer de radar als gewone camera en kies voor het detailscherm **Snapshots**: ReToon kan de GIF zelf afspelen, zonder er een MJPEG-stream van te maken.
 
