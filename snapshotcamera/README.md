@@ -2,7 +2,7 @@
 
 Een of twee camera's via de Home Assistant-systeemkoppeling. De kaart haalt snapshots op; tik op een camera voor alleen dat beeld in details, met optioneel MJPEG. Een geanimeerde GIF kan ook op de overzichtskaart bewegen, zie Beeldformaten en problemen. Vereist ReToon 1.50 of hoger / app-API 10. Toon 1 is niet getest.
 
-Since 1.2.3, the overview uses the dashboard's card colour and the detail view uses the screen background colour. Camera names and status text remain readable in both Day and Night. Existing card and app settings carry over.
+Sinds 1.2.3 gebruikt het overzicht de kaartkleur van het dashboard en de detailweergave de achtergrondkleur van het scherm. Zo blijven cameranamen en statustekst leesbaar in Dag en Nacht. Bestaande kaart- en appinstellingen blijven behouden.
 
 ## Instellen
 
