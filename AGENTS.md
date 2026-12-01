@@ -114,7 +114,8 @@ rest stays in `settings`, set once under Apps. The app reads them from
 retoon.tile(fn)            fn(el, card): draw the card. card = the card's JSON from the page;
                            card.settings = the app's settings with this card's own over them (level 10)
 retoon.screen(fn)          fn(el, card): draw the full screen (optional; without it a tap does
-                           nothing); card = the card that was tapped, as for retoon.tile (level 10)
+                           nothing); card = the card that was tapped, as for retoon.tile (level 10);
+                           from 1.92 such a card shows small expand arrows in its top right corner
 retoon.update()            redraw the card(s) and the open full screen, soon (async)
 retoon.settings            object: saved settings over the manifest's defaults, by key
 retoon.onSettings(fn)      fn(): the user saved new settings (retoon.settings has them)

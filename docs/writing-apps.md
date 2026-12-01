@@ -174,7 +174,7 @@ be drawn.
 | | |
 |---|---|
 | `retoon.tile(fn)` | `fn(el, card)` draws the card. `card` is the card's configuration from the page (`{ type, app, height, ... }`); from level 10 `card.settings` is the app's settings with this card's own over them (see [Settings per card](#settings-per-card)) |
-| `retoon.screen(fn)` | `fn(el, card)` draws the full screen. Without it, tapping the card does nothing. The screen has the app's name and a Close button above the drawing area. `card` (level 10): the card that was tapped, with its `settings` as for `retoon.tile` |
+| `retoon.screen(fn)` | `fn(el, card)` draws the full screen. Without it, tapping the card does nothing. The screen has the app's name and a Close button above the drawing area. From ReToon 1.92 a card that opens a screen shows small expand arrows in its top right corner, in the card's edge; keep the very corner free. `card` (level 10): the card that was tapped, with its `settings` as for `retoon.tile` |
 | `retoon.update()` | Draw the card(s) and the open full screen again, soon (not during this call) |
 | `retoon.settings` | The settings: saved values over the manifest's defaults |
 | `retoon.onSettings(fn)` | `fn()` is called after the user saved new settings; `retoon.settings` already has them |
