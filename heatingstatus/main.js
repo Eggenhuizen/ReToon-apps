@@ -2,6 +2,9 @@ const heating = "toon.heating_active";
 const hotWater = "toon.hot_water_active";
 const heatRequest = "toon.heat_request";
 
+// Theme colors adapt to the system palette, but a forced black card always needs light defaults.
+const blackCardColors = { text: "#e9edf3", muted: "#8c96a8", warn: "#ffb300" };
+
 const statuses = {
   heating: { label: "Verwarmt", icon: "mdi:radiator", color: "warn", colorKey: "heatingIconColor" },
   hotWater: { label: "Tapwater actief", icon: "mdi:water-boiler", color: "text", colorKey: "hotWaterIconColor" },
@@ -30,18 +33,23 @@ function status() {
 retoon.tile((el, card) => {
   const { label, icon, color, colorKey } = status();
   const settings = card?.settings;
-  const iconColor = settings?.[colorKey] || color;
+  const blackBackground = settings?.blackBackground;
+  const iconColor = settings?.[colorKey] || (blackBackground ? blackCardColors[color] : color);
 
-  if (settings?.blackBackground) el.set({ bg: "#000000", border: 0 });
+  if (blackBackground) el.set({ bg: "#000000", border: 0 });
   if (settings?.iconOnly) {
     const available = Math.min(el.width, el.height);
-    const size = available >= 48 ? "big" : available >= 32 ? "mid" : "small";
+    let size = "small";
+    if (available >= 152) size = 144;
+    else if (available >= 104) size = 96;
+    else if (available >= 48) size = "big";
+    else if (available >= 32) size = "mid";
     el.icon(icon, { align: "center", size, color: iconColor });
     return;
   }
 
   el.icon(icon, { align: "left-mid", size: "mid", color: iconColor });
-  el.text(label, { align: "left-mid", x: 44, font: "head", color: "text" });
+  el.text(label, { align: "left-mid", x: 44, font: "head", color: blackBackground ? blackCardColors.text : "text" });
 });
 
 retoon.watch([heating, hotWater, heatRequest], () => retoon.update());

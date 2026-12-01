@@ -1,6 +1,6 @@
 # Verwarmingsstatus
 
-Een Nederlandstalige ReToon-tegel voor de status van de ruimteverwarming, warm tapwater en warmtevraag. De tegel is geschikt voor het dimscherm en vereist ReToon 1.50 of hoger (app-API 10).
+Een Nederlandstalige ReToon-tegel voor de status van de ruimteverwarming, warm tapwater en warmtevraag. De tegel is geschikt voor het dimscherm en vereist ReToon 1.86 of hoger (app-API 14).
 
 ## Installatie
 
@@ -8,9 +8,11 @@ Installeer **Verwarmingsstatus** via **Apps** in de ReToon-webinterface. Voeg ee
 
 ## Kaartinstellingen
 
-- **Zwarte achtergrond** geeft de hele tegel een zwarte achtergrond zonder kaartrand.
-- **Alleen icoon** centreert het icoon en verbergt het statuslabel. De tegel kiest op basis van de beschikbare ruimte uit de ReToon-icoonmaten 26, 32 en 48 px.
-- **Icoonkleur** kan voor elk van de vijf statussen apart worden ingesteld. Kies **Standaard** voor de themakleur.
+De standaardachtergrond, tekst en icoonkleuren volgen het dag- en nachtthema van ReToon.
+
+- **Zwarte achtergrond** geeft de hele tegel een zwarte achtergrond zonder kaartrand, met lichte standaardkleuren in beide thema's.
+- **Alleen icoon** centreert het icoon en verbergt het statuslabel. De tegel kiest uit 26, 32, 48, 96 en 144 px op basis van de beschikbare breedte en hoogte.
+- Onder **Icoonkleuren** kun je voor elk van de vijf statussen een kleur kiezen die in beide thema's geldt. Met **Standaard** gebruikt de tegel de standaardkleur voor de huidige weergave.
 
 ## Status en gegevensbronnen
 
