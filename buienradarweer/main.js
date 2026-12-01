@@ -138,7 +138,32 @@ function bearing(v) {
     if (n === null) return typeof v === "string" ? short(v, 12) : "–";
     return ["N", "NNO", "NO", "ONO", "O", "OZO", "ZO", "ZZO", "Z", "ZZW", "ZW", "WZW", "W", "WNW", "NW", "NNW"][Math.round(((n % 360 + 360) % 360) / 22.5) % 16];
 }
+// Read the visible theme on each draw; it is independent of the weather's sun state.
+function weatherColors(settings) {
+    const background = String(settings.background || "").toLowerCase();
+    let light = retoon.theme === "day";
+    if (/^#[0-9a-f]{6}$/.test(background)) {
+        const rgb = [1, 3, 5].map(i => parseInt(background.slice(i, i + 2), 16) / 255);
+        const linear = rgb.map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        light = linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722 > 0.4;
+    } else if (background === "white") light = true;
+    else if (background === "black") light = false;
+    return light
+        ? { sun: "#946000", moon: "#62549c", cloud: "#586e85", partly: "#80651c", rain: "#176fa9", snow: "#34778b", lightning: "#946000", exceptional: "#ae492b" }
+        : { sun: "#f6c453", moon: "#b8b7f0", cloud: "#aebed0", partly: "#e4c779", rain: "#65b6ef", snow: "#a9deed", lightning: "#e4b268", exceptional: "#ed956f" };
+}
+function conditionColor(state, colors) {
+    if (state === "sunny" || state === "clear") return colors.sun;
+    if (state === "clear-night") return colors.moon;
+    if (state === "partlycloudy") return colors.partly;
+    if (state.includes("snow") || state === "hail") return colors.snow;
+    if (state.includes("lightning")) return colors.lightning;
+    if (state.includes("rain") || state === "pouring") return colors.rain;
+    if (state === "exceptional") return colors.exceptional;
+    return colors.cloud;
+}
 function model(settings) {
+    const colors = weatherColors(settings);
     const id = entity();
     const st = id ? retoon.state(id) : null;
     const available = !!st && !!st.state && st.state !== "unavailable" && st.state !== "unknown";
@@ -149,7 +174,8 @@ function model(settings) {
         title: short(String(settings.cardTitle || "").trim() || settings.title || (st && st.name) || "Weer", 30),
         customIconColor: settings.iconColor || "",
         temp: measure(a.temperature, a.temperature_unit, 1),
-        iconColor: !available ? "muted" : settings.iconColor || ({ clear: "#f6c453", sunny: "#f6c453", "partlycloudy-night": "#aebed0", "clear-night": "#b8b7f0", partlycloudy: "#e4c779", cloudy: "#aebed0", fog: "#aebed0", rainy: "#65b6ef", pouring: "#65b6ef", snowy: "#a9deed", "snowy-rainy": "#a9deed", hail: "#a9deed", lightning: "#e4b268", "lightning-rainy": "#e4b268", exceptional: "#ed956f" }[state] || "accent"),
+        colors: colors,
+        iconColor: !available ? "muted" : settings.iconColor || conditionColor(state, colors),
         feels: measure(a.apparent_temperature, a.temperature_unit, 1),
         wind: measure(a.wind_speed, a.wind_speed_unit, 1) };
 }
@@ -180,20 +206,21 @@ function weatherIcon(el, m, x, y, size, background) {
         el.box({ x: x + 28 * k, y: y + (55 + down) * k, w: 43 * k, h: 24 * k, bg: m.iconColor, radius: 4 * k });
     };
     const sun = (cx, cy, r) => {
-        circle(cx, cy, r, m.customIconColor || "#f6c453");
+        circle(cx, cy, r, m.customIconColor || m.colors.sun);
         for (let i = 0; i < 8; i++) {
             const a = i * Math.PI / 4;
-            line([cx + Math.cos(a) * (r + 6), cy + Math.sin(a) * (r + 6), cx + Math.cos(a) * (r + 13), cy + Math.sin(a) * (r + 13)], m.customIconColor || "#f6c453", 4);
+            line([cx + Math.cos(a) * (r + 6), cy + Math.sin(a) * (r + 6), cx + Math.cos(a) * (r + 13), cy + Math.sin(a) * (r + 13)], m.customIconColor || m.colors.sun, 4);
         }
     };
     const moon = (cx, cy, radius) => {
         // An independently constructed crescent: two anti-aliased circles,
         // rather than scanlines. Match the actual parent background for the cutout.
-        circle(cx, cy, radius, m.customIconColor || "#b8b7f0");
+        circle(cx, cy, radius, m.customIconColor || m.colors.moon);
         circle(cx + radius * 0.45, cy - radius * 0.35, radius * 0.94, background);
     };
     if (!m.available || m.state === "exceptional") {
-        el.icon("mdi:" + m.condition[1], { x: x + size / 4, y: y + size / 4, size: "big", color: m.iconColor });
+        const nativeSize = size >= 96 ? 96 : 48;
+        el.icon("mdi:" + m.condition[1], { x: x + (size - nativeSize) / 2, y: y + (size - nativeSize) / 2, size: nativeSize, color: m.iconColor });
     } else if (m.state === "sunny" || m.state === "clear") sun(50, 48, 25);
     else if (m.state === "clear-night") {
         moon(50, 48, 30);
@@ -205,11 +232,11 @@ function weatherIcon(el, m, x, y, size, background) {
         if (m.state === "partlycloudy") sun(68, 28, 16);
         if (m.state === "partlycloudy-night") moon(68, 31, 23);
         cloud();
-        if (m.state.includes("lightning")) line([54, 64, 42, 82, 56, 82, 46, 98], m.customIconColor || "#f6c453", 5);
+        if (m.state.includes("lightning")) line([54, 64, 42, 82, 56, 82, 46, 98], m.customIconColor || m.colors.sun, 5);
         else if (["rainy", "pouring", "snowy-rainy"].indexOf(m.state) >= 0) {
-            [30, 51, 72].forEach(cx => line([cx, 85, cx - 5, 96], m.customIconColor || "#65b6ef", 4));
+            [30, 51, 72].forEach(cx => line([cx, 85, cx - 5, 96], m.customIconColor || m.colors.rain, 4));
         } else if (m.state === "snowy" || m.state === "hail") {
-            [30, 51, 72].forEach(cx => circle(cx, 91, 3, m.customIconColor || "#a9deed"));
+            [30, 51, 72].forEach(cx => circle(cx, 91, 3, m.customIconColor || m.colors.snow));
         } else if (m.state === "fog") {
             line([15, 86, 83, 86], m.iconColor, 3);
             line([25, 95, 73, 95], m.iconColor, 3);
@@ -288,7 +315,7 @@ function screen(el, card) {
         const date = new Date(day.date + "T12:00:00");
         text(el, day.date === dateKey(new Date()) ? "Vandaag" : ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"][date.getDay()], x + 12, 378, "small", "muted");
         const condition = CONDITIONS[day.condition];
-        el.icon("mdi:" + (condition ? condition[1] : "cloud-question"), { x: x + 12, y: 400, size: "big", color: settings.iconColor || (condition ? (day.condition === "sunny" ? "#f6c453" : day.condition.includes("rain") ? "#65b6ef" : "#aebed0") : "muted") });
+        el.icon("mdi:" + (condition ? condition[1] : "cloud-question"), { x: x + 12, y: 400, size: "big", color: settings.iconColor || (condition ? conditionColor(day.condition, m.colors) : "muted") });
         text(el, measure(day.high, unit, 0), x + 12, 450, "head");
         text(el, "Min  " + measure(day.low, unit, 0), x + 12, 478, "small", "muted");
         text(el, "Regen  " + measure(day.rain, "%", 0), x + 12, 500, "small", "muted");

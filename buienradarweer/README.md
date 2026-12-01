@@ -1,6 +1,6 @@
 # BuienradarWeer
 
-Actueel weer en vijfdaagse verwachting voor ReToon, via de bestaande Home Assistant-verbinding. Vereist app-API 10 (ReToon 1.50 of hoger). Toon 1 is niet getest.
+Actueel weer en vijfdaagse verwachting voor ReToon, via de bestaande Home Assistant-verbinding. Vereist app-API 14 (ReToon 1.86 of hoger). Toon 1 is niet getest.
 
 De kaart toont een groot gekleurd weericoon, temperatuur met kleinere eenheid en, bij voldoende hoogte, luchtdruk en wind. Aantikken opent het detailscherm met gevoelstemperatuur, luchtdruk, luchtvochtigheid, windrichting, zicht en vijf dagen verwachting met minimum- en maximumtemperaturen en regenkans. Ontbrekende waarden verschijnen als een streepje.
 
@@ -22,9 +22,11 @@ Onder **Apps > BuienradarWeer** kun je een andere zon-entiteit selecteren. Leeg 
 
 De correctie geldt voor de actuele toestand op kaart en detailscherm, inclusief zeer kleine kaarten. Dagelijkse voorspellingen beschrijven hele dagen en worden niet in nachticonen veranderd wanneer het op dit moment donker is. Eigen icoonkleuren blijven behouden. Een zonwijziging tekent alleen opnieuw en vraagt geen nieuwe voorspelling op.
 
+De standaardkleuren van actuele weericonen en voorspellingen volgen het zichtbare ReToon-dag- of nachtthema. Het schermthema bepaalt alleen de kleuren; de zonstatus bij de weerlocatie bepaalt of de app een zon of maan toont. Eigen icoonkleuren blijven leidend. Bij een eigen hexadecimale achtergrondkleur past de app de standaardicoonkleuren aan de helderheid daarvan aan.
+
 ## Instellingen per kaart
 
-Open de kaarteditor op de gewenste pagina in de ReToon-webinterface. De opties onder **Alleen voor deze kaart** gelden voor die kaart en het detailscherm dat je ermee opent:
+Open de kaarteditor op de gewenste pagina in de ReToon-webinterface. De instellingen zijn gegroepeerd onder **Weergave**, **Kleuren** en **Metingen**. De opties onder **Alleen voor deze kaart** gelden voor die kaart en het detailscherm dat je ermee opent:
 
 | Optie | Werking |
 | --- | --- |
@@ -50,9 +52,9 @@ De datum in de dagelijkse voorspelling bepaalt het daglabel; verlopen dagen word
 
 Alleen de gekozen weerentiteit en de zon-entiteit worden gevolgd. De enige gedeclareerde HA-service is `weather.get_forecasts`; de app stuurt geen thermostaat, lamp of ander apparaat aan. Er zijn geen eigen tokens, rechtstreekse externe netwerkverzoeken, telemetrie of loguitvoer van weergegevens. ReToon bewaart de instellingen lokaal. In de publicatieversie begint de entiteitskeuze leeg.
 
-## Bijwerken vanaf 1.0.x, 1.1.x of 1.2.x
+## Bijwerken vanaf een eerdere versie
 
-Je bestaande weerentiteit en plaatsnaam blijven bruikbaar. De twintig oude dagsensorkeuzes worden niet meer gebruikt; opnieuw selecteren is niet nodig. Verwijder de bijbehorende HA-sensoren alleen als je ze nergens anders meer gebruikt. De nieuwe versie heeft app-API 10 nodig. Werk ReToon eerst bij naar 1.50 of hoger. Kaarten zonder eigen instellingen houden de standaardweergave; er is geen handmatige migratie van pagina-instellingen nodig.
+Je bestaande weerentiteit en plaatsnaam blijven bruikbaar. De twintig oude dagsensorkeuzes worden niet meer gebruikt; opnieuw selecteren is niet nodig. Verwijder de bijbehorende HA-sensoren alleen als je ze nergens anders meer gebruikt. Versie 1.4.0 heeft app-API 14 nodig. Werk ReToon eerst bij naar 1.86 of hoger. Kaarten zonder eigen instellingen houden de standaardweergave; er is geen handmatige migratie van pagina-instellingen nodig.
 
 ## Ontwikkelen en installeren
 
