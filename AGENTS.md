@@ -41,7 +41,9 @@ and [powerflow](powerflow) (Home Assistant entities, moving dots).
    `String`, `RegExp`, `Map`, `Set`, `Promise`, `async`/`await`).
 4. Every call into the app (start, a draw function, a callback) must finish
    within **2 seconds**; memory is limited to **24 MB**. Never loop waiting
-   for something; use `await` or a timer.
+   for something; use `await` or a timer. From ReToon 1.89 an app has at
+   most **64 timers**, **4 fetches at a time** and **64 pictures**; past
+   that the call throws a `RangeError`. Clear timers you no longer need.
 5. **Never fetch inside a draw function.** Fetch on a timer, keep the result
    in a variable, call `retoon.update()`, and draw from the variable.
 6. Draw functions must work with no data yet (show "Loading…" or "-") and

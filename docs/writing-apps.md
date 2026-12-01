@@ -14,6 +14,11 @@ Apps run inside the Toon's screen program, in QuickJS (modern JavaScript,
 ES2023). Each app has its own JavaScript runtime:
 
 - 24 MB of memory, and at most 2 seconds for each call into the app.
+- From ReToon 1.89: at most 64 timers, 4 `retoon.fetch` requests at a time
+  and 64 pictures (`el.image`) per app, and 32 different pictures on the
+  whole Toon. Past a limit the call throws an error (a `RangeError`), so the
+  app can catch it. Pictures are decoded one at a time on a Toon 1 and two at
+  a time on a Toon 2; the others wait their turn.
 - One file of code: there is no `import`, `require` or `export`, and no
   second file can be loaded.
 - No browser: no DOM, no `window`, no `fetch`, no `localStorage`, no `Intl`.
