@@ -96,12 +96,13 @@ function panel(el, settings, id, index, x, width, height, large) {
     const streaming = large && detailVideo(settings);
     const valid = validCamera(id);
     const state = valid ? retoon.state(id) : null;
-    const box = el.box({ x, y: 0, w: width, h: height, bg: "#000000", border: 0, radius: 0 });
+    const surface = large ? "background" : "card";
+    const box = el.box({ x, y: 0, w: width, h: height, bg: surface, border: 0, radius: 0 });
     const name = cameraName(settings, id, index, state);
     box.icon("mdi:video", { x: 12, y: 10, size: "small", color: "accent" });
     box.text(name, { x: 46, y: 13, w: Math.max(0, width - 58), font: "head" });
     const imageHeight = Math.max(1, height - 86);
-    const imageBox = box.box({ x: 8, y: 52, w: width - 16, h: imageHeight, bg: "#000000", border: 0, radius: 0 });
+    const imageBox = box.box({ x: 8, y: 52, w: width - 16, h: imageHeight, bg: surface, border: 0, radius: 0 });
     if (valid && (!state || state.state !== "unavailable")) {
         // ReToon owns authentication, reconnects and visible-image lifecycle.
         const image = { camera: id, w: Math.max(1, Math.min(width - 16, 640)),
@@ -128,7 +129,7 @@ function panel(el, settings, id, index, x, width, height, large) {
 
 function draw(el, full, settings) {
     // Include the card's own background/padding and the gap between panels.
-    el.set({ bg: "#000000", border: 0, radius: 0 });
+    el.set({ bg: full ? "background" : "card", border: 0, radius: 0 });
     remember(settings);
     const ids = cameras(settings);
     const focus = selected && selected.key === settingsKey(settings) && selected.index < ids.length
