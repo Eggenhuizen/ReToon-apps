@@ -85,7 +85,8 @@ pixels, 60–520, default 150), `settings`, `services` (level 7: the Home
 Assistant services the app calls with `retoon.call`, as `"domain.service"`
 or `"domain.*"`; list only what it needs, the user sees the list),
 `cameras` (level 8: the Home Assistant cameras the app shows with
-`el.image({ camera })`, `"camera.door"` or `"camera.*"` for any, as when the
+`el.image({ camera })`, `"camera.door"` or `"camera.*"` for any (level 15: also
+`"image.qr"` or `"image.*"`), as when the
 user picks the camera in the settings), `cardSettings` (level 10: settings
 per card, same format as `settings`, no `secret`; see below).
 
@@ -285,6 +286,8 @@ cards are dark grey (`card`).
   `card.settings`; `retoon.screen`'s fn gets the tapped card too.
 - 11 (ReToon 1.59): `el.image` also decodes GIF pictures, including animation.
 - 12 (ReToon 1.66): `el.arc`, a part of a ring as one object.
+- 15 (ReToon 1.93): `el.image({ camera })` also takes a Home Assistant image
+  entity (`image.*`, in the manifest's `cameras`), as a still picture.
 
 ## The shape of an app
 
