@@ -240,14 +240,16 @@ function heaviest(list) {
 
 // { text, kind: "dry"|"rain"|"soon" }
 // short: korte zinnen voor smalle kaarten
-function summary(short) {
+// bare: alleen regen/droog en de tijd, zonder zwaarte (smalle kaarten; de
+// zwaarte staat daar in de grafiek)
+function summary(short, bare) {
 	const up = upcoming(), thr = threshold();
 	if (!up.length) return { text: error || "Bezig met laden…", kind: "none" };
 	const wet = r => r.mm >= thr;
 	if (wet(up[0])) {
 		const i = up.findIndex(r => !wet(r));
 		const shower = i < 0 ? up : up.slice(0, i);
-		const what = "Regen nu (" + level(heaviest(shower)) + ")";
+		const what = bare ? "Regen nu" : "Regen nu (" + level(heaviest(shower)) + ")";
 		const until = i < 0 ? (short ? "" : ", aanhoudend") : (short ? ", tot " : ", droog vanaf ") + hhmm(up[i].t);
 		return { text: what + until, kind: "rain" };
 	}
@@ -255,7 +257,8 @@ function summary(short) {
 	if (i < 0) return { text: short ? "2 uur droog" : "Komende 2 uur droog", kind: "dry" };
 	let j = up.slice(i).findIndex(r => !wet(r));
 	const shower = j < 0 ? up.slice(i) : up.slice(i, i + j);
-	return { text: (short ? "Regen " : "Regen vanaf ") + hhmm(up[i].t) + " (" + level(heaviest(shower)) + ")", kind: "soon" };
+	const how = bare ? "" : " (" + level(heaviest(shower)) + ")";
+	return { text: (short ? "Regen " : "Regen vanaf ") + hhmm(up[i].t) + how, kind: "soon" };
 }
 
 // ---- vloeiende curve ---------------------------------------------------------
@@ -446,7 +449,7 @@ function header(el, big) {
 	const tiny = !big && el.width < 300;
 	const temp = outsideTemp();
 	// met temperatuur rechtsboven op de kaart: korte tekst, zodat ze elkaar niet raken
-	const s = summary(narrow || (!big && !!temp));
+	const s = summary(narrow || (!big && !!temp), narrow);
 	const icon = s.kind === "rain" ? "mdi:weather-pouring" : s.kind === "soon" ? "mdi:weather-partly-rainy"
 		: s.kind === "dry" ? "mdi:weather-cloudy" : "mdi:radar";
 	const col = s.kind === "rain" ? COLORS.matig : s.kind === "soon" ? "warn" : s.kind === "dry" ? "ok" : "muted";
