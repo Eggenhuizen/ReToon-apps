@@ -27,7 +27,7 @@ ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,46}$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 SETTING_TYPES = {"text", "secret", "number", "bool", "entity", "entities", "color", "select"}
 SERVICE = re.compile(r"^[a-z0-9_]+\.([a-z0-9_]+|\*)$")	# "media_player.join", "media_player.*"
-CAMERA = re.compile(r"^camera\.([a-z0-9_]+|\*)$")		# "camera.door", "camera.*"
+CAMERA = re.compile(r"^(camera|image)\.([a-z0-9_]+|\*)$")	# "camera.door", "camera.*", "image.*"
 MAX_SIZE = 1 << 20	# an app is packed to at most this many bytes
 
 
@@ -57,9 +57,11 @@ def check(folder, m, base=ROOT):
 		fail(folder, '"services" needs "api" 7 or higher (retoon.call)')
 	cameras = m.get("cameras", [])
 	if not isinstance(cameras, list) or not all(isinstance(c, str) and CAMERA.match(c) for c in cameras):
-		fail(folder, '"cameras" must be a list like ["camera.door"] or ["camera.*"]')
+		fail(folder, '"cameras" must be a list like ["camera.door"], ["camera.*"] or ["image.*"]')
 	if cameras and m["api"] < 8:
 		fail(folder, '"cameras" needs "api" 8 or higher (el.image with camera)')
+	if any(c.startswith("image.") for c in cameras) and m["api"] < 15:
+		fail(folder, '"cameras" with image entities needs "api" 15 or higher')
 	card_settings = m.get("cardSettings", [])
 	if not isinstance(card_settings, list):
 		fail(folder, '"cardSettings" must be a list, as "settings"')
