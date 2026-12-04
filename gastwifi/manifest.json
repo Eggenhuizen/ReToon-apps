@@ -1,7 +1,7 @@
 {
   "id": "gastwifi",
   "name": "Gastwifi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "api": 15,
   "main": "main.js",
   "description": "Gastwifi-voucher uit de Home Assistant-integratie UniFi Hotspot Manager: netwerknaam, QR-code, vouchercode en geldigheid, met knoppen om bij te werken en een nieuwe voucher te maken. Vereist ReToon 1.93 of hoger.",
@@ -10,6 +10,7 @@
   "cameras": ["image.*"],
   "tile": { "height": 360 },
   "cardSettings": [
+    { "key": "staticQr", "label": "Static QR image (optional)", "type": "qrImage", "default": "" },
     { "key": "voucher", "label": "Voucher-sensor (sensor.…_voucher)", "type": "entity", "default": "" },
     { "key": "qr", "label": "QR-code (leeg = afgeleid van de voucher-sensor)", "type": "entity", "default": "" },
     { "key": "title", "label": "Titel (leeg = netwerknaam)", "type": "text", "default": "" },
