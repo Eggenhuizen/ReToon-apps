@@ -9,8 +9,10 @@
   "services": ["button.press"],
   "cameras": ["image.*"],
   "tile": { "height": 360 },
+  "settings": [
+    { "key": "staticQr", "label": "Static QR image (optional)", "type": "secret", "format": "qr-image", "default": "" }
+  ],
   "cardSettings": [
-    { "key": "staticQr", "label": "Static QR image (optional)", "type": "qrImage", "default": "" },
     { "key": "voucher", "label": "Voucher-sensor (sensor.…_voucher)", "type": "entity", "default": "" },
     { "key": "qr", "label": "QR-code (leeg = afgeleid van de voucher-sensor)", "type": "entity", "default": "" },
     { "key": "title", "label": "Titel (leeg = netwerknaam)", "type": "text", "default": "" },
