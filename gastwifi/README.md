@@ -1,5 +1,20 @@
 # Gastwifi
 
+## Static guest Wi-Fi QR
+
+With a ReToon editor that supports QR image uploads, open **Apps → Gastwifi**,
+choose **Static QR image**, and save. Use an upright, cropped PNG or JPEG up to
+2 MB. To change the code, select a new image and save again. To return to the
+voucher setup below, remove the static image and save.
+
+The saved image is shared by all Gastwifi cards on that Toon. Static QR mode
+does not need Home Assistant or Hotspot Manager. A card's **Title** can label the
+network. The browser converts the image to QR modules locally and saves them in
+the app's secret setting on the Toon. The modules can still encode a Wi-Fi
+password, so treat them and backups of the app settings as credentials.
+
+## UniFi voucher mode
+
 De gastwifi-voucher uit de Home Assistant-integratie **UniFi Hotspot Manager**
 ([ufozone/ha-unifi-voucher](https://github.com/ufozone/ha-unifi-voucher)) op een
 ReToon-kaart: netwerknaam, QR-code, vouchercode en geldigheid, met twee knoppen:
