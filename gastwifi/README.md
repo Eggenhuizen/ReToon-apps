@@ -3,9 +3,11 @@
 ## Static guest Wi-Fi QR
 
 With a ReToon editor that supports QR image uploads, open **Apps → Gastwifi**,
-choose **Static QR image**, and save. Use an upright, cropped PNG or JPEG up to
-2 MB. To change the code, select a new image and save again. To return to the
-voucher setup below, remove the static image and save.
+choose **Static QR image**, and save. Upload an upright, cropped PNG or JPEG up
+to 2 MB, or choose **Generate from Wi-Fi settings** and enter the network name
+and WPA password. The generator clears the password field and saves only the
+QR pattern. To change the code, upload or generate a new one and save again.
+To return to the voucher setup below, remove the static image and save.
 
 The saved image is shared by all Gastwifi cards on that Toon. Static QR mode
 does not need Home Assistant or Hotspot Manager. A card's **Title** can label the
