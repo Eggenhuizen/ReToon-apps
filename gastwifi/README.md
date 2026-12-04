@@ -2,18 +2,15 @@
 
 ## Static guest Wi-Fi QR
 
-With a ReToon editor that supports QR image uploads, open **Apps → Gastwifi**,
-choose **Static QR image**, and save. Upload an upright, cropped PNG or JPEG up
-to 2 MB, or choose **Generate from Wi-Fi settings** and enter the network name
-and WPA password. The generator clears the password field and saves only the
-QR pattern. To change the code, upload or generate a new one and save again.
-To return to the voucher setup below, remove the static image and save.
+In **Apps → Gastwifi**, enter the guest Wi-Fi network name and WPA password,
+then save. ReToon draws the QR code locally. To replace it, enter the new
+password and save. Clear the network name to return to the voucher mode below.
 
-The saved image is shared by all Gastwifi cards on that Toon. Static QR mode
-does not need Home Assistant or Hotspot Manager. A card's **Title** can label the
-network. The browser converts the image to QR modules locally and saves them in
-the app's secret setting on the Toon. The modules can still encode a Wi-Fi
-password, so treat them and backups of the app settings as credentials.
+All Gastwifi cards on that Toon use the same static network settings. A card's
+**Title** can override the network name shown above the QR code. Static mode
+does not require Home Assistant or Hotspot Manager. The password is stored in
+the app's secret setting. Treat the displayed QR and backups of the app settings
+as credentials. Requires ReToon app API 16.
 
 ## UniFi voucher mode
 
@@ -27,12 +24,12 @@ ReToon-kaart: netwerknaam, QR-code, vouchercode en geldigheid, met twee knoppen:
 
 Tik op de kaart voor hetzelfde op het volledige scherm, met een grotere QR-code.
 Alles gaat via de eigen Home Assistant-verbinding van de Toon: geen token.
-Vereist ReToon 1.93 of hoger (app-API 15).
+Vereist ReToon app-API 16 voor Gastwifi 1.0.3.
 
 ## Wat je nodig hebt
 
 In het kort: een UniFi-gastnetwerk met vouchers, de integratie UniFi Hotspot
-Manager in Home Assistant, en ReToon 1.93 of hoger die met Home Assistant
+Manager in Home Assistant, en ReToon met app-API 16 die met Home Assistant
 verbonden is. Op de kaart vul je daarna één entiteit in: de voucher-sensor.
 
 ### 1. UniFi
@@ -62,7 +59,7 @@ verbonden is. Op de kaart vul je daarna één entiteit in: de voucher-sensor.
 
 ### 3. ReToon
 
-- ReToon **1.93** of hoger (app-API 15), verbonden met Home Assistant via
+- ReToon met **app-API 16**, verbonden met Home Assistant via
   Instellingen in de webinterface.
 
 ### Welke entiteit op de kaart

@@ -130,29 +130,22 @@ function minutes(s) {
 	return Math.max(1, Math.min(1440, Number.isFinite(n) ? n : 15));
 }
 
-function staticQr(el, s) {
-	const rows = s.staticQr.split("/");
-	const n = rows.length;
-	if (n < 21 || n > 57 || (n - 21) % 4 || rows.some(row => row.length !== n || /[^01]/.test(row))) return false;
-	const unit = Math.floor(Math.min(el.width, el.height - 44) / (n + 8));
-	el.text(s.title || "Guest Wi-Fi", { x: 0, y: 4, w: el.width, textAlign: "center", font: "head" });
-	if (unit < 2) {
+function staticQr(el, title, ssid, password) {
+	el.text(title || ssid, { x: 0, y: 4, w: el.width, textAlign: "center", font: "head" });
+	const side = Math.floor(Math.min(el.width, el.height - 44));
+	if (side < 120) {
 		el.text("Open this card to enlarge the QR code", { align: "center", w: el.width, textAlign: "center" });
-		return true;
+		return;
 	}
-	const side = (n + 8) * unit;
-	const plate = el.box({ x: Math.floor((el.width - side) / 2), y: 40, w: side, h: side, bg: "#ffffff", border: 0, radius: 0 });
-	rows.forEach((row, y) => {
-		for (const run of row.matchAll(/1+/g)) {
-			plate.box({ x: (run.index + 4) * unit, y: (y + 4) * unit,
-				w: run[0].length * unit, h: unit, bg: "#000000", border: 0, radius: 0 });
-		}
-	});
-	return true;
+	const escape = value => value.replace(/[\\;,:\"]/g, "\\$&");
+	el.qr({ text: `WIFI:T:WPA;S:${escape(ssid)};P:${escape(password)};;`, x: Math.floor((el.width - side) / 2), y: 40, w: side });
 }
 
 function draw(el, s, full) {
-	if (typeof s.staticQr === "string" && s.staticQr && staticQr(el, s)) return;
+	if (typeof s.wifiSsid === "string" && s.wifiSsid && typeof s.wifiPassword === "string" && s.wifiPassword) {
+		staticQr(el, s.title, s.wifiSsid, s.wifiPassword);
+		return;
+	}
 	const e = ids(s);
 	if (!e.voucher) {
 		el.icon("mdi:wifi", { align: "top-mid", y: 40, size: "big", color: "muted" });
